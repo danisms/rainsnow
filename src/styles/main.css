@@ -1,0 +1,31 @@
+.snow-switch {
+    width: 60px;
+    height: 60px;
+    background-image: url('../assets/images/campfire-off.webp');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 9998;
+    position: fixed;
+    left: 0;
+    bottom: 10px;
+    margin: 0;
+    /* cursor: url('../assets/images/cursor/torch-idle.png') 16 28, grab; */
+    cursor: none;
+}
+
+.snow-switch:active {
+    /* cursor: url('../assets/images/cursor/torch-active.png') 13 24, grabbing; */
+    cursor: none;
+}
+
+.active-switch {
+    background-image: url('../assets/images/campfire-on.webp');
+    /* cursor: url('../assets/images/cursor/bucket-idle.png') 24 24, grab; */
+    cursor: none;
+}
+
+.active-switch:active {
+    /* cursor: url('../assets/images/cursor/bucket-pour.png') 12 42, grabbing; */
+    cursor: none;
+}
