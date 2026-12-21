@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Package files made by "npm pack"
+*.tgz
+
+# Logs
+*.log
+
+# Secrets (.npmrc can hold an npm token)
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

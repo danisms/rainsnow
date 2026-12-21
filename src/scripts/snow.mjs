@@ -1,9 +1,20 @@
 export class Snow {
-	constructor(x, y, size = 5, speed = 1, color = "white", container = null) {
+	constructor(
+		x,
+		y,
+		size = 5,
+		speed = 1,
+		color = "white",
+		container = null,
+		{ minSize = null, maxSize = null, randomizeSize = true } = {},
+	) {
 		// Initialize snow properties
 		this.x = x;
 		this.y = y;
 		this.size = size;
+		this.initiaSize = size;
+		this.sizeRange = { minSize, maxSize };
+		this.randomizeSize = randomizeSize;
 		this.speed = speed;
 		this.color = color;
 		this.container = container;
@@ -76,6 +87,26 @@ export class Snow {
 	reset = () => {
 		this.y = 0; // Reset to top
 		this.x = Math.random() * this.containerWidth; // Randomize x position
+
+		if (this.randomizeSize) {
+			// change snow size based on the set size range
+			if (this.sizeRange.maxSize && this.sizeRange.minSize) {
+				this.size =
+					Math.random() *
+						(this.sizeRange.maxSize - this.sizeRange.minSize) +
+					this.sizeRange.minSize; // get random size within the set size range
+			} else if (!this.sizeRange.maxSize && this.sizeRange.minSize) {
+				// use initial size as the max size.
+				this.size =
+					Math.random() * this.initiaSize + this.sizeRange.minSize;
+			} else if (this.sizeRange.maxSize && !this.sizeRange.minSize) {
+				// defaulting minimum size to 0
+				this.size = Math.random() * this.sizeRange.maxSize;
+			} else {
+				// size remains constant
+				// pass
+			}
+		}
 	};
 
 	// DOM METHODS

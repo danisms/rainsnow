@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Daniel C. Opute">
+    <meta name="description" content="Documentation for rainsnow: add a gentle snowfall and a campfire on/off switch to any website.">
+    <link rel="icon" href="public/favicon.ico">
+    <link rel="stylesheet" href="src/styles/main.css" type="text/css">
+    <title>rainsnow docs</title>
+</head>
+<body>
+    <div id="main-container" class="docs-page">
+        <nav>
+            <img src="public/logo.png" alt="rainsnow logo"> RAINSNOW
+            <section class="nav-links-container">
+                <a href="index.html">Home</a>
+                <a href="https://github.com/danisms/rainsnow">GitHub</a>
+            </section>
+        </nav>
+
+        <main id="docs" aria-live="polite">
+            <p class="status">Loading the docs…</p>
+            <noscript>
+                <p class="status">JavaScript is needed to show the docs on this page.
+                    <a href="https://github.com/danisms/rainsnow#readme">Read them on GitHub</a> instead.</p>
+            </noscript>
+        </main>
+
+        <footer>
+            <p><a href="https://github.com/danisms/rainsnow/blob/main/README.md">Edit this page on GitHub</a></p>
+            <p>Developed with Love by Daniel C. Opute (Danism)</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        // This page has no content of its own: it loads README.md and renders it.
+        // Edit README.md and this page updates with it.
+        // Both libraries are local copies (see public/vendor/README.md for versions and licenses).
+        import { marked } from "./public/vendor/marked.esm.js";
+        import DOMPurify from "./public/vendor/purify.es.js";
+
+        const REPO = "danisms/rainsnow";
+        const BRANCH = "main";
+        const REPO_URL = `https://github.com/${REPO}`;
+
+        // Tried in order. The first is the README deployed next to this page;
+        // the second is the copy on GitHub, used if the first is missing.
+        const SOURCES = [
+            "README.md",
+            `https://raw.githubusercontent.com/${REPO}/${BRANCH}/README.md`,
+        ];
+
+        const root = document.getElementById("docs");
+
+        main();
+
+        async function main() {
+            const markdown = await loadReadme();
+            if (markdown === null) return showError();
+
+            // marked turns Markdown into HTML; DOMPurify removes anything unsafe from it.
+            const html = DOMPurify.sanitize(marked.parse(markdown, { gfm: true, async: false }));
+            root.innerHTML = html;
+            enhance();
+        }
+
+        async function loadReadme() {
+            for (const url of SOURCES) {
+                try {
+                    const res = await fetch(url, { cache: "no-cache" });
+                    if (!res.ok) continue;
+                    const text = await res.text();
+                    // Some hosts answer a missing file with an HTML page and status 200.
+                    if (!text.trim() || /^\s*<(!doctype|html)/i.test(text)) continue;
+                    return text;
+                } catch {
+                    // network error: try the next source
+                }
+            }
+            return null;
+        }
+
+        function showError() {
+            const p = document.createElement("p");
+            p.className = "status error";
+            const link = document.createElement("a");
+            link.href = `${REPO_URL}#readme`;
+            link.textContent = "read them on GitHub";
+            p.append("The docs could not be loaded. You can ", link, " instead.");
+            root.replaceChildren(p);
+        }
+
+        // Turn the plain rendered README into a nice docs page.
+        function enhance() {
+            addHeadingIds();
+            fixLinks();
+            wrapTables();
+            addCopyButtons();
+
+            const title = root.querySelector("h1");
+            if (title) {
+                const name = title.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+                document.title = `${name} docs`;
+            }
+
+            // The content arrived after the page loaded, so jump to #section links ourselves.
+            if (location.hash.length > 1) {
+                try {
+                    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+                } catch {
+                    // malformed hash: ignore
+                }
+            }
+        }
+
+        // Give every heading an id the way GitHub does, so links like #install work.
+        function addHeadingIds() {
+            const used = new Map();
+            for (const h of root.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+                const base = h.textContent
+                    .trim()
+                    .toLowerCase()
+                    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+                    .trim()
+                    .replace(/\s/g, "-");
+                if (!base) continue;
+                const count = used.get(base) ?? 0;
+                used.set(base, count + 1);
+                h.id = count === 0 ? base : `${base}-${count}`;
+            }
+        }
+
+        // Links inside the README that point at files in the repo (like ./LICENSE)
+        // would 404 on this site, so send them to GitHub. Outside links open in a new tab.
+        function fixLinks() {
+            for (const a of root.querySelectorAll("a[href]")) {
+                const href = a.getAttribute("href");
+                if (href.startsWith("#") || /^mailto:/i.test(href)) continue;
+
+                const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//");
+                if (!isExternal) {
+                    a.href = `${REPO_URL}/blob/${BRANCH}/${href.replace(/^\.?\//, "")}`;
+                }
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+            }
+        }
+
+        // Wide tables scroll sideways inside a box instead of breaking the page on phones.
+        function wrapTables() {
+            for (const table of root.querySelectorAll("table")) {
+                const wrap = document.createElement("div");
+                wrap.className = "table-wrap";
+                table.replaceWith(wrap);
+                wrap.append(table);
+            }
+        }
+
+        function addCopyButtons() {
+            for (const pre of root.querySelectorAll("pre")) {
+                const block = document.createElement("div");
+                block.className = "code-block";
+                pre.replaceWith(block);
+                block.append(pre);
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "copy";
+                button.textContent = "Copy";
+                button.setAttribute("aria-label", "Copy this code to the clipboard");
+                block.append(button);
+
+                button.addEventListener("click", async () => {
+                    const code = pre.querySelector("code") ?? pre;
+                    try {
+                        await navigator.clipboard.writeText(code.textContent);
+                        button.textContent = "Copied!";
+                    } catch {
+                        // Clipboard blocked: select the code so Ctrl/Cmd+C works.
+                        getSelection()?.selectAllChildren(code);
+                        button.textContent = "Press Ctrl+C";
+                    }
+                    setTimeout(() => (button.textContent = "Copy"), 1800);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

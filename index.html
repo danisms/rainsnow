@@ -19,87 +19,19 @@
     <meta property="fb:app_id" content="[your_app_id]">
     <meta name="twitter:site" content="[@website-username]">
     <!-- CSS Links -->
-    <link rel="stylesheet" href="" type="text/css">
+    <link rel="stylesheet" href="src/styles/main.css" type="text/css">
     <!-- Add fonts here -->
     <!-- Site Icon -->
     <link rel="icon" href="public/favicon.ico">
     <title></title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-            position: relative;
-            background-color: #000;
-        }
-
-        img {
-            width: 60px;
-            height: 100%;
-        }
-
-        nav {
-            width: 100%;
-            height: fit-content;
-            display: flex;
-            align-items: center;
-            flex-direction: row;
-            gap: 1rem;
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: large;
-            color: antiquewhite;
-        }
-
-        nav a {
-            /* text-decoration: none; */
-            color: aliceblue;
-        }
-
-        nav a:visited {
-            color: aliceblue;
-        }
-
-        nav a:active {
-            color: aliceblue;
-        }
-
-        main {
-            width: fit-content;
-            height: 70vh;
-            background-color: rgba(50, 20, 80, 0.3);
-            margin: 1rem;
-            padding: 1rem;
-            align-items: center;
-            align-content: center;
-            border-radius: 15px;
-            justify-self: center;
-        }
-
-        p {
-            width: 100%;
-            color: white;
-            justify-content: center;
-            text-align: center;
-            align-content: center;
-        }
-
-        footer {
-            color: aliceblue;
-            width: 100%;
-            margin-top: 2rem;
-            font-size: .8em;
-            text-align: center;
-        }
-    </style>
 </head>
 <body>
     <div id="main-container">
         <nav>
-            <img src="./public/logo.png" alt="rainsnow logo">
-            <a href="https://github.com/danisms/rainsnow">Read Docs</a>
+            <img src="./public/logo.png" alt="rainsnow logo"> RAINSNOW
+            <section class="nav-links-container">
+                <a href="./docs.html">Read Docs</a>
+            </section>
         </nav>
         <header></header>
         <main class="main">
@@ -109,6 +41,6 @@
         </main>
         <footer>Developed with Love by Daniel C. Opute (Danism)</footer>
     </div>
-    <script src="src/scripts/main.js" type="module" defer></script>
+    <script src="src/scripts/main.js" type="module"></script>
 </body>
 </html>
