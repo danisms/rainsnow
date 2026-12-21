@@ -56,6 +56,16 @@ import "rainsnow";
 
 The bundler finds the campfire and cursor images and copies them into your build for you.
 
+**Using Vite?** Add this to your `vite.config.js`. Without it, the campfire and cursor images are missing in the dev server (`npm run dev`):
+
+```js
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  optimizeDeps: { exclude: ["rainsnow"] },
+});
+```
+
 ### From a CDN (plain HTML, no build step)
 
 ```html
@@ -375,6 +385,9 @@ Give `switch.width` and `switch.height` the same value, such as `"60px"`.
 
 **`document is not defined` or `window is not defined`.**
 You imported `rainsnow` during server-side rendering. Import it after mount; see [Frameworks](#frameworks-react-nextjs-vue).
+
+**The campfire or cursor images are missing in the Vite dev server.**
+Add `optimizeDeps: { exclude: ["rainsnow"] }` to your `vite.config.js` and restart the dev server. See [With a bundler](#with-a-bundler-vite-webpack-parcel-rspack).
 
 **The campfire or cursor images are missing (404s) when using plain HTML.**
 Load the script from a CDN, or make sure `node_modules/rainsnow/src/assets/` is served alongside the script. The images are found relative to the script file.

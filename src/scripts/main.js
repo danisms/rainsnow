@@ -136,12 +136,12 @@ function runApp(configData) {
 				size,
 				speed,
 				configData.snow.color,
+				snowContainer,
 				{
 					minSize: configData.snow.size.min,
 					maxSize: configData.snow.size.max,
 					randomizeSize: configData.snow.randomizeSize,
 				},
-				snowContainer,
 			);
 			snowflakes.push(snowflake);
 		}
