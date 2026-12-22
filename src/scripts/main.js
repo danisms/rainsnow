@@ -93,6 +93,8 @@ function runApp(configData) {
 
 	// activate snow switcher cursor animation
 	lightFlameCursorAnimation();
+	// keep the campfire on the visible screen, even on a phone with a page wider than the screen
+	keepSwitchOnScreen();
 
 	// activate snowflake animation if snow switch is enabled
 	snowSwitch.addEventListener("click", () => {
@@ -359,5 +361,30 @@ function runApp(configData) {
 			return true;
 		}
 		return myDate.isWithinPeriod(from, to);
+	}
+
+	// A fixed element sits in the corner of the "layout viewport". On a phone, when the page is wider
+	// then the screen, the browswer makes that layout viewport bigger than the screen, so
+	// the campfire ends up off the screen. Moving it by the gap between the layout viewport
+	// and what is actually visible keeps it in the visible bottom-left corner.
+	// On a normal page the gap is 0, so nothing changes.
+	function keepSwitchOnScreen() {
+		const vv = window.visualViewport;
+		if (!vv) return;
+
+		const place = () => {
+			const dx = vv.offsetLeft;
+			const dy = vv.offsetTop + vv.height - window.innerHeight;
+			snowSwitch.style.transform =
+				Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5
+					? ""
+					: `translate(${dx}px, ${dy}px)`;
+		};
+
+		place();
+		vv.addEventListener("resize", place);
+		vv.addEventListener("scroll", place);
+		window.addEventListener("resize", place);
+		window.addEventListener("scroll", place, { passive: true });
 	}
 }
