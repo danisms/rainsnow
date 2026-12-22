@@ -1,11 +1,25 @@
 {
   "name": "rainsnow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make it snow on your website or app for the winter holidays, with a campfire switch visitors can click to turn the snow on or off.",
-  "keywords": ["snow", "snowfall", "winter", "christmas", "holiday", "animation", "vanilla-js", "esm"],
+  "keywords": [
+    "snow",
+    "snowfall",
+    "winter",
+    "christmas",
+    "holiday",
+    "animation",
+    "vanilla-js",
+    "esm"
+  ],
   "homepage": "https://github.com/danisms/rainsnow#readme",
-  "bugs": { "url": "https://github.com/danisms/rainsnow/issues" },
-  "repository": { "type": "git", "url": "git+https://github.com/danisms/rainsnow.git" },
+  "bugs": {
+    "url": "https://github.com/danisms/rainsnow/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danisms/rainsnow.git"
+  },
   "license": "MIT",
   "author": {
     "name": "Daniel C. Opute",
@@ -20,7 +34,17 @@
     "./assets/*": "./src/assets/*",
     "./package.json": "./package.json"
   },
-  "sideEffects": ["./src/scripts/main.js"],
-  "files": ["src/scripts", "src/utils", "src/assets", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" }
+  "sideEffects": [
+    "./src/scripts/main.js"
+  ],
+  "files": [
+    "src/scripts",
+    "src/utils",
+    "src/assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
 }
